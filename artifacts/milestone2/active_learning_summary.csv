@@ -1,0 +1,7 @@
+seed,strategy,steps_to_0.15,trajs_to_0.15,steps_to_0.08,trajs_to_0.08,steps_to_0.04,trajs_to_0.04,steps_to_0.02,trajs_to_0.02
+42,random,1925,11,,,,,,
+42,active,1400,8,1575,9,1925,11,,
+101,random,1050,6,1225,7,1750,10,,
+101,active,1575,9,1925,11,,,,
+202,random,,,,,,,,
+202,active,1225,7,1225,7,,,,

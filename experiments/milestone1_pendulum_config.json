@@ -1,0 +1,136 @@
+{
+  "experiment_config": {
+    "run_name": "milestone1_pendulum",
+    "seed": 42,
+    "dt": 0.02,
+    "substeps": 4,
+    "observation_noise_std": 0.0,
+    "episode_duration_sec": 6.0,
+    "num_train_trajectories": 40,
+    "num_val_trajectories": 10,
+    "num_test_trajectories": 15,
+    "max_torque": 5.0,
+    "diff_method": "forward",
+    "use_midpoint": true,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 256,
+    "max_epochs": 250,
+    "patience": 25,
+    "ensemble_size": 5,
+    "prefer_cuda": true,
+    "experiments_dir": "experiments",
+    "artifacts_dir": "artifacts"
+  },
+  "dataset_config": {
+    "dt": 0.02,
+    "episode_duration_sec": 6.0,
+    "num_train_trajectories": 40,
+    "num_val_trajectories": 10,
+    "num_test_trajectories": 15,
+    "theta_init_range": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "omega_init_range": [
+      -3.0,
+      3.0
+    ],
+    "train_action_types": [
+      "zero",
+      "sine",
+      "multisine",
+      "step",
+      "random_pwc"
+    ],
+    "val_action_types": [
+      "zero",
+      "sine",
+      "multisine",
+      "step",
+      "random_pwc"
+    ],
+    "test_action_types": [
+      "chirp",
+      "square",
+      "impulse_pulse",
+      "multisine",
+      "step"
+    ],
+    "max_torque": 5.0,
+    "seed": 142,
+    "steps_per_episode": 300
+  },
+  "dataset_summary": {
+    "train_trajectories": 40,
+    "val_trajectories": 10,
+    "test_trajectories": 15,
+    "train_steps": 12000,
+    "val_steps": 3000,
+    "test_steps": 4500,
+    "train_action_counts": {
+      "zero": 8,
+      "sine": 8,
+      "multisine": 8,
+      "step": 8,
+      "random_pwc": 8
+    },
+    "val_action_counts": {
+      "zero": 2,
+      "sine": 2,
+      "multisine": 2,
+      "step": 2,
+      "random_pwc": 2
+    },
+    "test_action_counts": {
+      "chirp": 3,
+      "square": 3,
+      "impulse_pulse": 3,
+      "multisine": 3,
+      "step": 3
+    }
+  },
+  "training_config": {
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 256,
+    "max_epochs": 250,
+    "patience": 25,
+    "min_delta": 1e-07,
+    "ensemble_size": 5,
+    "seed": 42,
+    "prefer_cuda": true
+  },
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy_version": "2.5.5",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": true,
+    "device_used": "cuda",
+    "gpu_name": "NVIDIA GeForce GTX 1660",
+    "gpu_memory_mb": 6143.6
+  },
+  "identified_baseline_summary": {
+    "k": 9.349435055394697,
+    "c": 1.6143533335141043,
+    "a": 1.4638880231448819,
+    "r2_score": 0.965192256923687,
+    "residual_rmse": 0.7726133197601932,
+    "residual_mae": 0.5914130200710257,
+    "design_condition_number": 5.767580303062814,
+    "num_samples": 12000,
+    "diff_method": "forward",
+    "use_midpoint": true
+  }
+}

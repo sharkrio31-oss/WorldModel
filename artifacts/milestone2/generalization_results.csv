@@ -1,0 +1,11 @@
+scenario,config_name,method,theta_rmse,omega_rmse,one_step_omega_rmse
+scenario1_same_params_unseen_actions,nominal,nominal_hybrid,0.196315,0.372700,0.005682
+scenario2_with_calibration,heavy_damped,baseline_reid_only,0.061197,0.159956,
+scenario2_with_calibration,heavy_damped,calibrated_hybrid,0.038293,0.088701,0.007209
+scenario2_with_calibration,light_fast,baseline_reid_only,0.471376,1.112232,
+scenario2_with_calibration,light_fast,calibrated_hybrid,0.140465,0.361586,0.008340
+scenario2_with_calibration,high_drag,baseline_reid_only,0.106763,0.278120,
+scenario2_with_calibration,high_drag,calibrated_hybrid,0.066432,0.119857,0.013208
+scenario3_zero_shot,heavy_damped,nominal_hybrid_uncalibrated,0.271760,0.674119,0.040320
+scenario3_zero_shot,light_fast,nominal_hybrid_uncalibrated,0.516536,1.443364,0.085567
+scenario3_zero_shot,high_drag,nominal_hybrid_uncalibrated,0.188654,0.508587,0.038384

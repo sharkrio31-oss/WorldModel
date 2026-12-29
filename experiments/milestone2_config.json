@@ -1,0 +1,55 @@
+{
+  "config": {
+    "run_name": "milestone2",
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "dt": 0.02,
+    "substeps": 4,
+    "al_episode_duration_sec": 3.5,
+    "al_num_initial": 4,
+    "al_num_rounds": 8,
+    "al_num_candidates": 36,
+    "al_max_torque": 5.0,
+    "al_rms_penalty": 0.03,
+    "al_peak_penalty": 0.01,
+    "al_jerk_penalty": 0.005,
+    "noise_levels": [
+      0.0,
+      0.005,
+      0.02,
+      0.05
+    ],
+    "noise_methods": [
+      "forward",
+      "savitzky_golay",
+      "weak_form"
+    ],
+    "ensemble_size": 5,
+    "sweep_ensemble_size": 3,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "learning_rate": 0.0025,
+    "weight_decay": 1e-05,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 16,
+    "prefer_cuda": true,
+    "experiments_dir": "experiments",
+    "artifacts_dir": "artifacts"
+  },
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy_version": "2.5.5",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": true,
+    "device_used": "cuda",
+    "gpu_name": "NVIDIA GeForce GTX 1660",
+    "gpu_memory_mb": 6143.6
+  }
+}

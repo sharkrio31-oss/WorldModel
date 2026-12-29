@@ -1,0 +1,14 @@
+category,metric,baseline,hybrid,reduction_pct
+rollout_theta,MAE,0.10623218,0.00091941,99.13
+rollout_theta,RMSE,0.15890196,0.00262167,98.35
+rollout_theta,R2,0.98965909,0.99999719,
+rollout_omega,MAE,0.25607471,0.00248495,99.03
+rollout_omega,RMSE,0.34879214,0.00684231,98.04
+rollout_omega,R2,0.94364344,0.99997831,
+one_step_theta,MAE,0.00013347,0.00000142,98.94
+one_step_theta,RMSE,0.00018253,0.00000746,95.91
+one_step_omega,MAE,0.01327679,0.00013939,98.95
+one_step_omega,RMSE,0.01815015,0.00073497,95.95
+acceleration,MAE,0.67475686,0.00666664,99.01
+acceleration,RMSE,0.92309431,0.03863026,95.82
+acceleration,R2,0.97071197,0.99994871,

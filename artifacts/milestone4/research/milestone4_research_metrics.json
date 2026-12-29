@@ -1,0 +1,172 @@
+{
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy_version": "2.5.5",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": true,
+    "device_used": "cuda",
+    "gpu_name": "NVIDIA GeForce GTX 1660",
+    "gpu_memory_mb": 6143.6
+  },
+  "seed": 42,
+  "eval_seed": 9900,
+  "base_checkpoint": "artifacts\\milestone2\\milestone2_periodic_checkpoint.pt",
+  "total_runtime_sec": 236.5,
+  "experiments": [
+    {
+      "experiment": "scale_04_trajs_ft_replay",
+      "mode": "fine_tune",
+      "train_trajectories": 12,
+      "train_samples": 2400,
+      "val_samples": 800,
+      "training_time_sec": 10.29,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.019306099846809092,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0009550809500328386,
+      "ol_omega_improvement_pct": 5.529618512834287,
+      "shifted_2pi_omega_rmse": 0.019306099846809657,
+      "noisy_omega_rmse": 0.01034941827324496,
+      "eligible_for_promotion": true,
+      "warnings": [
+        "Minor regression on open-loop \u03b8 RMSE (-1.48%).",
+        "Minor regression on noisy \u03c9 RMSE (-1.42%)."
+      ],
+      "reasons": [],
+      "checkpoint": "artifacts\\milestone4\\research\\scale_04_trajs_ft_replay.pt"
+    },
+    {
+      "experiment": "scale_10_trajs_ft_replay",
+      "mode": "fine_tune",
+      "train_trajectories": 17,
+      "train_samples": 3400,
+      "val_samples": 1000,
+      "training_time_sec": 17.31,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.017180848225542514,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0007138120013295735,
+      "ol_omega_improvement_pct": 15.929095000078025,
+      "shifted_2pi_omega_rmse": 0.017180848225543017,
+      "noisy_omega_rmse": 0.010199394250470235,
+      "eligible_for_promotion": true,
+      "warnings": [
+        "Minor regression on open-loop \u03b8 RMSE (-0.73%)."
+      ],
+      "reasons": [],
+      "checkpoint": "artifacts\\milestone4\\research\\scale_10_trajs_ft_replay.pt"
+    },
+    {
+      "experiment": "scale_20_trajs_ft_replay",
+      "mode": "fine_tune",
+      "train_trajectories": 24,
+      "train_samples": 4800,
+      "val_samples": 1600,
+      "training_time_sec": 27.26,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.014838694097558629,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0006331732292206106,
+      "ol_omega_improvement_pct": 27.389938760758564,
+      "shifted_2pi_omega_rmse": 0.01483869409755902,
+      "noisy_omega_rmse": 0.01005696627134324,
+      "eligible_for_promotion": true,
+      "warnings": [],
+      "reasons": [],
+      "checkpoint": "artifacts\\milestone4\\research\\scale_20_trajs_ft_replay.pt"
+    },
+    {
+      "experiment": "narrow_no_replay_ft",
+      "mode": "fine_tune",
+      "train_trajectories": 6,
+      "train_samples": 1200,
+      "val_samples": 400,
+      "training_time_sec": 6.98,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.02420164042482594,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0012948708277361785,
+      "ol_omega_improvement_pct": -18.425690413405952,
+      "shifted_2pi_omega_rmse": 0.024201640424825307,
+      "noisy_omega_rmse": 0.011701949577341242,
+      "eligible_for_promotion": false,
+      "warnings": [],
+      "reasons": [
+        "Open-loop \u03c9 RMSE improvement (-18.43%) is below required threshold (+1.00%).",
+        "Unacceptable regression on open-loop \u03b8 RMSE (-24.95%, limit -5.00%).",
+        "Unacceptable regression on one-step \u03c9 RMSE (-6.43%, limit -5.00%).",
+        "Unacceptable regression on shifted \u00b12\u03c0 \u03c9 RMSE (-18.43%, limit -5.00%).",
+        "Unacceptable regression on noisy \u03c9 RMSE (-14.67%, limit -5.00%)."
+      ],
+      "checkpoint": "artifacts\\milestone4\\research\\narrow_no_replay_ft.pt"
+    },
+    {
+      "experiment": "narrow_with_replay_ft",
+      "mode": "fine_tune",
+      "train_trajectories": 15,
+      "train_samples": 3000,
+      "val_samples": 1000,
+      "training_time_sec": 13.21,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.018557805694587003,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0012457843045117233,
+      "ol_omega_improvement_pct": 9.191240206804752,
+      "shifted_2pi_omega_rmse": 0.018557805694585996,
+      "noisy_omega_rmse": 0.010147954290810134,
+      "eligible_for_promotion": true,
+      "warnings": [
+        "Minor regression on one-step \u03c9 RMSE (-2.39%)."
+      ],
+      "reasons": [],
+      "checkpoint": "artifacts\\milestone4\\research\\narrow_with_replay_ft.pt"
+    },
+    {
+      "experiment": "from_scratch_12_plus_anc",
+      "mode": "from_scratch",
+      "train_trajectories": 18,
+      "train_samples": 3600,
+      "val_samples": 1200,
+      "training_time_sec": 36.0,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.014330006533304818,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0012134260950414223,
+      "ol_omega_improvement_pct": 29.879095485014158,
+      "shifted_2pi_omega_rmse": 0.014330006533305198,
+      "noisy_omega_rmse": 0.010663763064493117,
+      "eligible_for_promotion": true,
+      "warnings": [
+        "Minor regression on noisy \u03c9 RMSE (-4.50%)."
+      ],
+      "reasons": [],
+      "checkpoint": "artifacts\\milestone4\\research\\from_scratch_12_plus_anc.pt"
+    },
+    {
+      "experiment": "noisy_0.02_ft_replay",
+      "mode": "fine_tune",
+      "train_trajectories": 18,
+      "train_samples": 3600,
+      "val_samples": 1200,
+      "training_time_sec": 11.52,
+      "approved_ol_omega_rmse": 0.020436140452583993,
+      "candidate_ol_omega_rmse": 0.04418831927152787,
+      "approved_1s_omega_rmse": 0.0012166915260484064,
+      "candidate_1s_omega_rmse": 0.0017174412913526476,
+      "ol_omega_improvement_pct": -116.22634358994435,
+      "shifted_2pi_omega_rmse": 0.04418831927152756,
+      "noisy_omega_rmse": 0.021056013040633717,
+      "eligible_for_promotion": false,
+      "warnings": [],
+      "reasons": [
+        "Open-loop \u03c9 RMSE improvement (-116.23%) is below required threshold (+1.00%).",
+        "Unacceptable regression on open-loop \u03b8 RMSE (-153.92%, limit -5.00%).",
+        "Unacceptable regression on one-step \u03c9 RMSE (-41.16%, limit -5.00%).",
+        "Unacceptable regression on shifted \u00b12\u03c0 \u03c9 RMSE (-116.23%, limit -5.00%).",
+        "Unacceptable regression on noisy \u03c9 RMSE (-106.33%, limit -5.00%)."
+      ],
+      "checkpoint": "artifacts\\milestone4\\research\\noisy_0.02_ft_replay.pt"
+    }
+  ]
+}

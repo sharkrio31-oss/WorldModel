@@ -1,0 +1,1132 @@
+{
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy_version": "2.5.5",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": true,
+    "device_used": "cuda",
+    "gpu_name": "NVIDIA GeForce GTX 1660",
+    "gpu_memory_mb": 6143.6
+  },
+  "seed": 42,
+  "total_runtime_sec": 347.5,
+  "simulator_validation": {
+    "spring_mass_analytical": {
+      "underdamped": {
+        "x_max_err": 1.4766500522345183e-09,
+        "v_max_err": 4.032944422860396e-09
+      },
+      "critically_damped": {
+        "x_max_err": 8.470024681628274e-11,
+        "v_max_err": 2.2641943875356674e-10
+      },
+      "overdamped": {
+        "x_max_err": 1.265401117223064e-10,
+        "v_max_err": 9.44760381038634e-10
+      }
+    },
+    "cart_pole_conservative_energy_drift_J": 5.470202069091101e-11
+  },
+  "parameter_identification": {
+    "pendulum": {
+      "true": {
+        "k": 9.81,
+        "c": 0.25,
+        "a": 1.5,
+        "q": 0.6
+      },
+      "identified": {
+        "env_id": "pendulum",
+        "estimated_params": {
+          "k": 9.491177372907723,
+          "c": 1.46902542047967,
+          "a": 1.4458967654874908
+        },
+        "acceleration_rmse": 0.6754533427070151,
+        "num_samples": 2700,
+        "note": "Quadratic drag term -q*omega*|omega| intentionally omitted in baseline."
+      }
+    },
+    "spring_mass": {
+      "true": {
+        "m": 1.5,
+        "c": 0.8,
+        "k": 12.0
+      },
+      "identified": {
+        "env_id": "spring_mass",
+        "estimated_params": {
+          "m": 1.4996142073811214,
+          "c": 0.8002134120904858,
+          "k": 12.0
+        },
+        "acceleration_rmse": 8.15336440610601e-15,
+        "num_samples": 2700
+      }
+    },
+    "cart_pole": {
+      "true": {
+        "cart_mass": 1.0,
+        "pole_mass": 0.25,
+        "pole_half_length": 0.5,
+        "gravity": 9.81,
+        "cart_damping": 0.1,
+        "pole_damping": 0.02
+      },
+      "identified": {
+        "env_id": "cart_pole",
+        "estimated_params": {
+          "g_eff": 15.857789409462079,
+          "l_half_eff": 0.4639675688724875,
+          "m_total_eff": 1.212181677472753,
+          "damping_x_eff": 0.11110709606141889,
+          "damping_th_eff": 0.262215928721826
+        },
+        "theta_acc_rmse": 1.6301079418858144,
+        "x_acc_rmse": 1.5167222538432412,
+        "num_samples": 2700,
+        "note": "Linearized coupled regression approximates effective parameters; neural world model learns full nonlinear coupling."
+      }
+    }
+  },
+  "approach_a_specialists": {
+    "pendulum": {
+      "training": {
+        "training_time_sec": 33.18,
+        "device_used": "cuda",
+        "params_per_member": 16001,
+        "best_epochs": [
+          106,
+          107,
+          102
+        ],
+        "best_val_losses": [
+          0.003831186331808567,
+          0.002802313771098852,
+          0.0032253791578114033
+        ],
+        "train_samples": {
+          "pendulum": 2700
+        },
+        "val_samples": {
+          "pendulum": 750
+        }
+      },
+      "eval": {
+        "env_id": "pendulum",
+        "overall_rollout_rmse": 0.16030723467713928,
+        "overall_rollout_mae": 0.0811587697779234,
+        "overall_one_step_rmse": 0.006624868723246078,
+        "overall_one_step_mae": 0.0024299745379185405,
+        "per_state_rollout_rmse": {
+          "theta": 0.08100265548363676,
+          "omega": 0.21174368652751388
+        },
+        "per_state_rollout_mae": {
+          "theta": 0.042822723795713655,
+          "omega": 0.1194948157601331
+        },
+        "per_state_one_step_rmse": {
+          "theta": 9.592328815023419e-05,
+          "omega": 0.009368488134340497
+        },
+        "mean_ensemble_std": 0.02648894257910543,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.029385220023094964
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.0697502700654093
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.11034696944379542
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.15478992915941142
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.16030723467713928
+          }
+        ],
+        "inference_time_sec": 9.375
+      }
+    },
+    "spring_mass": {
+      "training": {
+        "training_time_sec": 29.15,
+        "device_used": "cuda",
+        "params_per_member": 15953,
+        "best_epochs": [
+          100,
+          98,
+          97
+        ],
+        "best_val_losses": [
+          7.845726213417947e-05,
+          4.5502263674279675e-05,
+          3.666173870442435e-05
+        ],
+        "train_samples": {
+          "spring_mass": 2700
+        },
+        "val_samples": {
+          "spring_mass": 750
+        }
+      },
+      "eval": {
+        "env_id": "spring_mass",
+        "overall_rollout_rmse": 0.19497780780894464,
+        "overall_rollout_mae": 0.05746560984337103,
+        "overall_one_step_rmse": 0.011747810583176779,
+        "overall_one_step_mae": 0.0019214555921262116,
+        "per_state_rollout_rmse": {
+          "position": 0.07053173021705814,
+          "velocity": 0.26656700116209364
+        },
+        "per_state_rollout_mae": {
+          "position": 0.026258562306447856,
+          "velocity": 0.08867265738029417
+        },
+        "per_state_one_step_rmse": {
+          "position": 0.00016762391559102728,
+          "velocity": 0.01661306742354712
+        },
+        "mean_ensemble_std": 0.007305122609931589,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.008245592433257445
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.011866881785167996
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.023409327958263153
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.11343040444470676
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.19497780780894464
+          }
+        ],
+        "inference_time_sec": 14.878
+      }
+    },
+    "cart_pole": {
+      "training": {
+        "training_time_sec": 41.69,
+        "device_used": "cuda",
+        "params_per_member": 16194,
+        "best_epochs": [
+          69,
+          108,
+          65
+        ],
+        "best_val_losses": [
+          0.0009570932015776634,
+          0.0007042060024105012,
+          0.0010816206922754645
+        ],
+        "train_samples": {
+          "cart_pole": 2700
+        },
+        "val_samples": {
+          "cart_pole": 750
+        }
+      },
+      "eval": {
+        "env_id": "cart_pole",
+        "overall_rollout_rmse": 0.7027429405704867,
+        "overall_rollout_mae": 0.33269961176727847,
+        "overall_one_step_rmse": 0.015499210163756152,
+        "overall_one_step_mae": 0.0057590142744664225,
+        "per_state_rollout_rmse": {
+          "x": 0.12797875708424267,
+          "x_dot": 0.21515792184143828,
+          "theta": 0.6468974373407973,
+          "theta_dot": 1.2223922341264173
+        },
+        "per_state_rollout_mae": {
+          "x": 0.07643020517826644,
+          "x_dot": 0.13885793233991672,
+          "theta": 0.34255048577922265,
+          "theta_dot": 0.772959823771708
+        },
+        "per_state_one_step_rmse": {
+          "x": 0.00012040868953905891,
+          "x_dot": 0.011984358455916697,
+          "theta": 0.00028626680043733526,
+          "theta_dot": 0.02858637382158984
+        },
+        "mean_ensemble_std": 0.1372700252897295,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.05943518244261538
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.15057090107674065
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.3681006579384039
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.46781363414005916
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.7027429405704867
+          }
+        ],
+        "inference_time_sec": 9.294
+      }
+    }
+  },
+  "approach_b_shared": {
+    "training": {
+      "training_time_sec": 64.11,
+      "device_used": "cuda",
+      "params_per_member": 17044,
+      "best_epochs": [
+        109,
+        108,
+        109
+      ],
+      "best_val_losses": [
+        0.0023732053474911177,
+        0.00141691181367302,
+        0.0023225208424264565
+      ],
+      "train_samples": {
+        "pendulum": 2700,
+        "spring_mass": 2700,
+        "cart_pole": 2700
+      },
+      "val_samples": {
+        "pendulum": 750,
+        "spring_mass": 750,
+        "cart_pole": 750
+      }
+    },
+    "eval_by_env": {
+      "pendulum": {
+        "env_id": "pendulum",
+        "overall_rollout_rmse": 0.1975652638597183,
+        "overall_rollout_mae": 0.09920965261434753,
+        "overall_one_step_rmse": 0.0069083816346478515,
+        "overall_one_step_mae": 0.002597855287238609,
+        "per_state_rollout_rmse": {
+          "theta": 0.10904294668079648,
+          "omega": 0.2572424979413184
+        },
+        "per_state_rollout_mae": {
+          "theta": 0.05397480761551525,
+          "omega": 0.14444449761317985
+        },
+        "per_state_one_step_rmse": {
+          "theta": 0.00010003141602770705,
+          "omega": 0.009769414892187092
+        },
+        "mean_ensemble_std": 0.055607641669508066,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.0358792994894798
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.08270447965688377
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.1539253578568377
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.20283830737718284
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.1975652638597183
+          }
+        ],
+        "inference_time_sec": 9.742
+      },
+      "spring_mass": {
+        "env_id": "spring_mass",
+        "overall_rollout_rmse": 0.18670773828103976,
+        "overall_rollout_mae": 0.05473865131702565,
+        "overall_one_step_rmse": 0.011639591096331971,
+        "overall_one_step_mae": 0.0019380518542625846,
+        "per_state_rollout_rmse": {
+          "position": 0.06571619552679424,
+          "velocity": 0.255736076284764
+        },
+        "per_state_rollout_mae": {
+          "position": 0.024872303624999443,
+          "velocity": 0.08460499900905184
+        },
+        "per_state_one_step_rmse": {
+          "position": 0.00016608608729181169,
+          "velocity": 0.01646002968378943
+        },
+        "mean_ensemble_std": 0.008727580083836277,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.006989586066508343
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.009773018835030223
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.022309106462691724
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.1061961017996403
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.18670773828103976
+          }
+        ],
+        "inference_time_sec": 10.885
+      },
+      "cart_pole": {
+        "env_id": "cart_pole",
+        "overall_rollout_rmse": 0.6354894534584072,
+        "overall_rollout_mae": 0.2995588745890925,
+        "overall_one_step_rmse": 0.014321274658572478,
+        "overall_one_step_mae": 0.005371815669952162,
+        "per_state_rollout_rmse": {
+          "x": 0.1057660271233002,
+          "x_dot": 0.19300758632870552,
+          "theta": 0.4750291250548103,
+          "theta_dot": 1.1581434847648382
+        },
+        "per_state_rollout_mae": {
+          "x": 0.07419753351127877,
+          "x_dot": 0.12727393943163728,
+          "theta": 0.28431127901497727,
+          "theta_dot": 0.7124527463984769
+        },
+        "per_state_one_step_rmse": {
+          "x": 0.00010824503247732785,
+          "x_dot": 0.010784849398970302,
+          "theta": 0.0002659590427977889,
+          "theta_dot": 0.026533002160085636
+        },
+        "mean_ensemble_std": 0.16761851575020154,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.05174780123267339
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.12727971151591386
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.3060211604134264
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.38734730726797795
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.6354894534584072
+          }
+        ],
+        "inference_time_sec": 9.126
+      }
+    }
+  },
+  "approach_c_few_shot": {
+    "pendulum": {
+      "unseen_params": {
+        "k": 8.4,
+        "c": 0.4,
+        "a": 1.35,
+        "q": 0.85
+      },
+      "calibration_trajectories": 4,
+      "zero_shot_eval": {
+        "env_id": "pendulum",
+        "overall_rollout_rmse": 0.68558193208462,
+        "overall_rollout_mae": 0.42074815498224694,
+        "overall_one_step_rmse": 0.022941140848631716,
+        "overall_one_step_mae": 0.012604487144969746,
+        "per_state_rollout_rmse": {
+          "theta": 0.6542787105053623,
+          "omega": 0.7155169740692398
+        },
+        "per_state_rollout_mae": {
+          "theta": 0.31509679675478863,
+          "omega": 0.5263995132097052
+        },
+        "per_state_one_step_rmse": {
+          "theta": 0.00032753915273147103,
+          "omega": 0.03244201912608007
+        },
+        "mean_ensemble_std": 0.3253698295636045,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.14843902671409118
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.2530233055303094
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.3001765193966473
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.46474117650282504
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.68558193208462
+          }
+        ],
+        "inference_time_sec": 6.863
+      },
+      "few_shot_eval": {
+        "env_id": "pendulum",
+        "overall_rollout_rmse": 0.6155732130169591,
+        "overall_rollout_mae": 0.23393233513041,
+        "overall_one_step_rmse": 0.0063331995010268705,
+        "overall_one_step_mae": 0.002912693530858743,
+        "per_state_rollout_rmse": {
+          "theta": 0.5852082797609779,
+          "omega": 0.6445091391650253
+        },
+        "per_state_rollout_mae": {
+          "theta": 0.19161449594906704,
+          "omega": 0.2762501743117529
+        },
+        "per_state_one_step_rmse": {
+          "theta": 9.120027729524648e-05,
+          "omega": 0.008956032288297942
+        },
+        "mean_ensemble_std": 0.25845070399924425,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.04451708765037983
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.08203046669410728
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.10583376477390408
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.26863301329721456
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.6155732130169591
+          }
+        ],
+        "inference_time_sec": 6.792
+      },
+      "from_scratch_eval": {
+        "env_id": "pendulum",
+        "overall_rollout_rmse": 0.49476787869451594,
+        "overall_rollout_mae": 0.34930977795393076,
+        "overall_one_step_rmse": 0.01640846734366562,
+        "overall_one_step_mae": 0.00794602235536149,
+        "per_state_rollout_rmse": {
+          "theta": 0.3883299266256896,
+          "omega": 0.5820570209718537
+        },
+        "per_state_rollout_mae": {
+          "theta": 0.24744298414663538,
+          "omega": 0.4511765717612262
+        },
+        "per_state_one_step_rmse": {
+          "theta": 0.00023553335982100265,
+          "omega": 0.023203881683302334
+        },
+        "mean_ensemble_std": 0.132243636850039,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.08137264298988459
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.24331892808452593
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.31074070859740116
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.4317164931644478
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.49476787869451594
+          }
+        ],
+        "inference_time_sec": 7.846
+      },
+      "few_shot_training": {
+        "training_time_sec": 5.06,
+        "device_used": "cuda",
+        "params_per_member": 17044,
+        "best_epochs": [
+          44,
+          28,
+          24
+        ],
+        "best_val_losses": [
+          0.0019878875464200974,
+          0.001892913831397891,
+          0.002745523117482662
+        ],
+        "train_samples": {
+          "pendulum": 600
+        },
+        "val_samples": {
+          "pendulum": 300
+        }
+      },
+      "from_scratch_training": {
+        "training_time_sec": 9.0,
+        "device_used": "cuda",
+        "params_per_member": 16001,
+        "best_epochs": [
+          55,
+          78,
+          74
+        ],
+        "best_val_losses": [
+          0.02643483504652977,
+          0.034503672271966934,
+          0.028982942923903465
+        ],
+        "train_samples": {
+          "pendulum": 600
+        },
+        "val_samples": {
+          "pendulum": 300
+        }
+      },
+      "gain_vs_from_scratch_pct": -24.42
+    },
+    "spring_mass": {
+      "unseen_params": {
+        "m": 2.2,
+        "c": 1.4,
+        "k": 16.5
+      },
+      "calibration_trajectories": 4,
+      "zero_shot_eval": {
+        "env_id": "spring_mass",
+        "overall_rollout_rmse": 0.3269450201848991,
+        "overall_rollout_mae": 0.21287520677725347,
+        "overall_one_step_rmse": 0.018020097970836632,
+        "overall_one_step_mae": 0.011063800281874363,
+        "per_state_rollout_rmse": {
+          "position": 0.13889088349346926,
+          "velocity": 0.44101634315500343
+        },
+        "per_state_rollout_mae": {
+          "position": 0.09883059761194983,
+          "velocity": 0.3269198159425572
+        },
+        "per_state_one_step_rmse": {
+          "position": 0.00025501373994168893,
+          "velocity": 0.025482990989080186
+        },
+        "mean_ensemble_std": 0.010010115691228243,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.07153646805975993
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.1304013329326494
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.21336346846555032
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.29377604988441325
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.3269450201848991
+          }
+        ],
+        "inference_time_sec": 7.156
+      },
+      "few_shot_eval": {
+        "env_id": "spring_mass",
+        "overall_rollout_rmse": 0.03751737946603208,
+        "overall_rollout_mae": 0.025973459042337055,
+        "overall_one_step_rmse": 0.002446408604322542,
+        "overall_one_step_mae": 0.000734447363048101,
+        "per_state_rollout_rmse": {
+          "position": 0.019122900698079384,
+          "velocity": 0.04949163760563886
+        },
+        "per_state_rollout_mae": {
+          "position": 0.014472952298546045,
+          "velocity": 0.03747396578612806
+        },
+        "per_state_one_step_rmse": {
+          "position": 3.507084410143375e-05,
+          "velocity": 0.003459566469154877
+        },
+        "mean_ensemble_std": 0.010271936207794336,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.031397536187152804
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.032616853070803496
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.03133220355193351
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.03751409866476143
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.03751737946603208
+          }
+        ],
+        "inference_time_sec": 7.316
+      },
+      "from_scratch_eval": {
+        "env_id": "spring_mass",
+        "overall_rollout_rmse": 0.30483697044306435,
+        "overall_rollout_mae": 0.19513400488681046,
+        "overall_one_step_rmse": 0.011208181164542709,
+        "overall_one_step_mae": 0.004449012233104384,
+        "per_state_rollout_rmse": {
+          "position": 0.15094485042107464,
+          "velocity": 0.40381531574368346
+        },
+        "per_state_rollout_mae": {
+          "position": 0.10406197231657908,
+          "velocity": 0.2862060374570418
+        },
+        "per_state_one_step_rmse": {
+          "position": 0.0001595836096575661,
+          "velocity": 0.01584995845754646
+        },
+        "mean_ensemble_std": 0.026432474016258097,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.13999659225355623
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.21651182108933412
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.20041395992314257
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 0.26993292112050293
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 0.30483697044306435
+          }
+        ],
+        "inference_time_sec": 7.612
+      },
+      "few_shot_training": {
+        "training_time_sec": 6.11,
+        "device_used": "cuda",
+        "params_per_member": 17044,
+        "best_epochs": [
+          26,
+          60,
+          23
+        ],
+        "best_val_losses": [
+          6.182352808536962e-05,
+          3.742072658496909e-05,
+          5.478979437611997e-05
+        ],
+        "train_samples": {
+          "spring_mass": 600
+        },
+        "val_samples": {
+          "spring_mass": 300
+        }
+      },
+      "from_scratch_training": {
+        "training_time_sec": 8.86,
+        "device_used": "cuda",
+        "params_per_member": 15953,
+        "best_epochs": [
+          79,
+          78,
+          70
+        ],
+        "best_val_losses": [
+          0.003932797349989414,
+          0.0038878752384334803,
+          0.005335074383765459
+        ],
+        "train_samples": {
+          "spring_mass": 600
+        },
+        "val_samples": {
+          "spring_mass": 300
+        }
+      },
+      "gain_vs_from_scratch_pct": 87.69
+    },
+    "cart_pole": {
+      "unseen_params": {
+        "cart_mass": 1.4,
+        "pole_mass": 0.35,
+        "pole_half_length": 0.65,
+        "gravity": 9.81,
+        "cart_damping": 0.15,
+        "pole_damping": 0.03
+      },
+      "calibration_trajectories": 4,
+      "zero_shot_eval": {
+        "env_id": "cart_pole",
+        "overall_rollout_rmse": 4.175181228761229,
+        "overall_rollout_mae": 1.9949547319308985,
+        "overall_one_step_rmse": 0.033457090939622305,
+        "overall_one_step_mae": 0.019649505861502083,
+        "per_state_rollout_rmse": {
+          "x": 0.5746214954718614,
+          "x_dot": 0.6117240284966596,
+          "theta": 6.3673574500697425,
+          "theta_dot": 5.336751458044804
+        },
+        "per_state_rollout_mae": {
+          "x": 0.37690067261795407,
+          "x_dot": 0.45687587314652767,
+          "theta": 3.484078155120589,
+          "theta_dot": 3.661964226838523
+        },
+        "per_state_one_step_rmse": {
+          "x": 0.00028703109168922624,
+          "x_dot": 0.028744036543565943,
+          "theta": 0.0006042433139084447,
+          "theta_dot": 0.06042218634674496
+        },
+        "mean_ensemble_std": 0.1445971340992826,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.2348174429680945
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.5582228887026612
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 1.1974448761377747
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 3.080236314884869
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 4.175181228761229
+          }
+        ],
+        "inference_time_sec": 9.035
+      },
+      "few_shot_eval": {
+        "env_id": "cart_pole",
+        "overall_rollout_rmse": 1.178715431399672,
+        "overall_rollout_mae": 0.4631463698806087,
+        "overall_one_step_rmse": 0.007468241157469072,
+        "overall_one_step_mae": 0.0036135237486457205,
+        "per_state_rollout_rmse": {
+          "x": 0.14566751569537817,
+          "x_dot": 0.2900430928797977,
+          "theta": 1.577571619972697,
+          "theta_dot": 1.7214540469845359
+        },
+        "per_state_rollout_mae": {
+          "x": 0.09535462877415711,
+          "x_dot": 0.18519543359451385,
+          "theta": 0.6730876722698816,
+          "theta_dot": 0.8989477448838824
+        },
+        "per_state_one_step_rmse": {
+          "x": 8.352209639635127e-05,
+          "x_dot": 0.008349500061879062,
+          "theta": 0.0001242271390866208,
+          "theta_dot": 0.012383938967003568
+        },
+        "mean_ensemble_std": 0.2162525855070258,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.015679417660186476
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.03631251393143374
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.13532173383838592
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 1.028043510297693
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 1.178715431399672
+          }
+        ],
+        "inference_time_sec": 7.256
+      },
+      "from_scratch_eval": {
+        "env_id": "cart_pole",
+        "overall_rollout_rmse": 2.7268504472498103,
+        "overall_rollout_mae": 1.283045265925642,
+        "overall_one_step_rmse": 0.0313841385284708,
+        "overall_one_step_mae": 0.015033018832372784,
+        "per_state_rollout_rmse": {
+          "x": 0.5449255668970531,
+          "x_dot": 0.6224621850925854,
+          "theta": 3.7516492720000243,
+          "theta_dot": 3.870862712786303
+        },
+        "per_state_rollout_mae": {
+          "x": 0.3714415760514512,
+          "x_dot": 0.45811112787013314,
+          "theta": 1.9434184026977948,
+          "theta_dot": 2.359209957083188
+        },
+        "per_state_one_step_rmse": {
+          "x": 0.00029565303673211106,
+          "x_dot": 0.029533888246708242,
+          "theta": 0.0005550344198471369,
+          "theta_dot": 0.05538240312412045
+        },
+        "mean_ensemble_std": 0.3738723431961829,
+        "horizon_curve": [
+          {
+            "horizon_steps": 10,
+            "horizon_sec": 0.2,
+            "mean_state_rmse": 0.09992995912055203
+          },
+          {
+            "horizon_steps": 25,
+            "horizon_sec": 0.5,
+            "mean_state_rmse": 0.25272184860325186
+          },
+          {
+            "horizon_steps": 50,
+            "horizon_sec": 1.0,
+            "mean_state_rmse": 0.5881333018150398
+          },
+          {
+            "horizon_steps": 100,
+            "horizon_sec": 2.0,
+            "mean_state_rmse": 1.6613399084665434
+          },
+          {
+            "horizon_steps": 150,
+            "horizon_sec": 3.0,
+            "mean_state_rmse": 2.7268504472498103
+          }
+        ],
+        "inference_time_sec": 7.548
+      },
+      "few_shot_training": {
+        "training_time_sec": 4.5,
+        "device_used": "cuda",
+        "params_per_member": 17044,
+        "best_epochs": [
+          29,
+          22,
+          10
+        ],
+        "best_val_losses": [
+          0.00047894445015117526,
+          0.0004820935137104243,
+          0.0005399601068347692
+        ],
+        "train_samples": {
+          "cart_pole": 600
+        },
+        "val_samples": {
+          "cart_pole": 300
+        }
+      },
+      "from_scratch_training": {
+        "training_time_sec": 7.91,
+        "device_used": "cuda",
+        "params_per_member": 16194,
+        "best_epochs": [
+          60,
+          37,
+          69
+        ],
+        "best_val_losses": [
+          0.019656186923384666,
+          0.022415561601519585,
+          0.02169007807970047
+        ],
+        "train_samples": {
+          "cart_pole": 600
+        },
+        "val_samples": {
+          "cart_pole": 300
+        }
+      },
+      "gain_vs_from_scratch_pct": 56.77
+    }
+  },
+  "environment_recognition": {
+    "window_steps": 40,
+    "accuracy_pct": 100.0,
+    "abstained_count": 0,
+    "total_eval": 30,
+    "confusion": {
+      "pendulum": {
+        "pendulum": 10,
+        "spring_mass": 0,
+        "cart_pole": 0,
+        "unknown": 0
+      },
+      "spring_mass": {
+        "pendulum": 0,
+        "spring_mass": 10,
+        "cart_pole": 0,
+        "unknown": 0
+      },
+      "cart_pole": {
+        "pendulum": 0,
+        "spring_mass": 0,
+        "cart_pole": 10,
+        "unknown": 0
+      }
+    },
+    "abstention_checks": {
+      "short_4_steps": "unknown",
+      "pure_noise_2d": "unknown"
+    }
+  }
+}

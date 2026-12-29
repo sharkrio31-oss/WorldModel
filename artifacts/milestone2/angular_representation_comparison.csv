@@ -1,0 +1,7 @@
+feature_mode,input_dim,regime,theta_mae,theta_rmse,omega_mae,omega_rmse,one_step_omega_rmse
+raw,3,in_range,0.002927,0.006570,0.006930,0.013529,0.001227
+raw,3,shifted_2pi,0.015093,0.023131,0.040157,0.058141,0.003830
+raw,3,multi_revolution,0.212398,0.344199,0.303409,0.439243,0.014929
+periodic,4,in_range,0.003956,0.009560,0.009016,0.017886,0.001742
+periodic,4,shifted_2pi,0.003956,0.009560,0.009016,0.017886,0.001742
+periodic,4,multi_revolution,0.243077,0.415955,0.347822,0.503991,0.013394
